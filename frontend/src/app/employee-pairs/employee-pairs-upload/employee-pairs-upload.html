@@ -1,0 +1,65 @@
+<div class="container">
+  <h1>Employee Pairs Finder</h1>
+
+  <div class="upload-section">
+    <input
+      type="file"
+      accept=".csv"
+      (change)="onFileSelected($event)"
+    />
+
+    <button
+      type="button"
+      (click)="uploadFile()"
+      [disabled]="!selectedFile || isLoading"
+    >
+      Send
+    </button>
+  </div>
+
+  <p *ngIf="isLoading">
+    Processing file...
+  </p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+
+  @if (result) {
+      <div class="summary">
+        <h2>Best employee pair</h2>
+
+        <p>
+          Employee <strong>{{ result.employeeId1 }}</strong>
+          and employee <strong>{{ result.employeeId2 }}</strong>
+          worked together for
+          <strong>{{ result.totalDaysWorked }}</strong>
+          total day(s) on 
+          <strong>{{ result.projects.length }}</strong> common project(s)
+        </p>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Employee ID #1</th>
+            <th>Employee ID #2</th>
+            <th>Project ID</th>
+            <th>Days worked</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (row of result.projects; track row.projectId) {
+            <tr>
+              <td>{{ result.employeeId1 }}</td>
+              <td>{{ result.employeeId2 }}</td>
+              <td>{{ row.projectId }}</td>
+              <td>{{ row.daysWorked }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+</div>
